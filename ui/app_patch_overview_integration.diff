@@ -1,0 +1,30 @@
+--- a/ui/app.py
++++ b/ui/app.py
+@@
+ from .tabs.system_tab import SystemTab
++from .tabs.overview_tab import OverviewTab
+@@
+         self.tcp_tab = TcpTab(self)
+         self.sdr_tab = SdrTab(self)
+         self.sink_tab = SinkTab(self)
+         self.log_tab = LogTab(self)
+         self.system_tab = SystemTab(self)
++
++        # New Overview tab
++        self.overview_tab = OverviewTab(self)
+@@
+-        self.tabs.addTab(self.tcp_tab, "Dongles")
+-        self.tabs.addTab(self.sdr_tab, "Channels")
+-        self.tabs.addTab(self.sink_tab, "Sinks")
+-        self.tabs.addTab(self.log_tab, "Logs")
+-        self.tabs.addTab(self.system_tab, "System")
++        # Insert Overview as first tab (command center landing page)
++        self.tabs.addTab(self.overview_tab, "Overview")
++        self.tabs.addTab(self.tcp_tab, "Radios")
++        self.tabs.addTab(self.sdr_tab, "Channels")
++        self.tabs.addTab(self.sink_tab, "Audio")
++        self.tabs.addTab(self.log_tab, "Logs")
++        self.tabs.addTab(self.system_tab, "Services")
++
++        # Default to Overview
++        self.tabs.setCurrentIndex(0)
