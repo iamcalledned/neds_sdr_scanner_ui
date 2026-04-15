@@ -1,0 +1,56 @@
+dongles:
+- name: tcp_127_0_0_1_1236
+  host: 127.0.0.1
+  port: 1236
+  gain: 50
+  sample_rate: 2400000
+  channels:
+  - name: ch0
+    frequency: 158992500
+    squelch: -23
+    sink: sdr_sink_frkpd
+  - name: ch1
+    frequency: 462562500
+    squelch: -60
+    sink: sdr_sink_frkpd
+    tone_type: PL
+    tone_value: 88.5
+- name: tcp_127_0_0_1_12004
+  label: Mendon PD - Blackstone PD
+  host: 127.0.0.1
+  port: 12004
+  gain: 38
+  sample_rate: 2400000
+  channels:
+  - name: Milford PD
+    frequency: 472600000
+    squelch: -105
+    sink: sdr_sink_test1
+    tone_type: DPL
+    tone_value: 466
+  - name: Mendon PD
+    frequency: 155520000
+    squelch: -18
+    sink: sdr_sink_mndpd
+  - name: Blackstone PD
+    frequency: 155872500
+    squelch: -26
+    sink: sdr_sink_blkpd
+    tone_type: DPL
+    tone_value: 343
+- name: tcp_127_0_0_1_12000
+  host: 127.0.0.1
+  port: 12000
+  gain: 50
+  channels:
+  - name: Milford PD
+    frequency: 472600000
+    squelch: -26
+    sink: sdr_sink_mpd
+  - name: Blackstone PD
+    frequency: 472600000
+    squelch: -26
+    sink: sdr_sink_mpd
+startup:
+  selected_ports:
+  - 12004
